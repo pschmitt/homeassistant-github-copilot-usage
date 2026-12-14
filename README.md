@@ -39,6 +39,25 @@ that endpoint may change. The experimental device flow requires a GitHub OAuth
 app with device flow enabled, but its token may be rejected by this endpoint.
 Personal access token authentication is the known-working path.
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.github-copilot-usage.url = "github:pschmitt/homeassistant-github-copilot-usage";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.github-copilot-usage.packages.${pkgs.stdenv.hostPlatform.system}.github_copilot_usage
+  ];
+}
+```
+
+Or apply `inputs.github-copilot-usage.overlays.default` and use
+`pkgs.home-assistant-custom-components.github_copilot_usage`.
+
 ## License
 
 [GPL-3.0](LICENSE). GitHub Copilot logos are GitHub-owned trademarks and are
